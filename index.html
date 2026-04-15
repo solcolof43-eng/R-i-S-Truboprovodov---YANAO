@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тендерный анализ — Трубопроводы ЯНАО 2025–2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+:root {
+  --color-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-text: #1a2035;
+  --color-text-muted: #5a6480;
+  --color-primary: #1e4799;
+  --color-primary-light: #e8eef8;
+  --color-accent: #f4801a;
+  --color-success: #2a8a52;
+  --color-warning: #d4860e;
+  --color-error: #c0392b;
+  /* Corporate chart colors */
+  --color-corp1: #1e4799;
+  --color-corp2: #f4801a;
+  --color-corp3: #2a8a52;
+  --color-corp4: #8b5cf6;
+  --color-corp5: #0891b2;
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --shadow-sm: 0 1px 3px rgba(26,32,53,0.07), 0 1px 2px rgba(26,32,53,0.05);
+  --shadow-md: 0 4px 12px rgba(26,32,53,0.09), 0 2px 4px rgba(26,32,53,0.06);
+  --shadow-lg: 0 10px 30px rgba(26,32,53,0.12), 0 4px 8px rgba(26,32,53,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+h1,h2,h3,h4,h5 { font-family: 'Montserrat', sans-serif; line-height: 1.2; }
+img { max-width: 100%; display: block; }
+table { border-collapse: collapse; width: 100%; }
+ul { list-style: none; }
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #0d1f4a 0%, #1e4799 55%, #163b82 100%);
+  padding: var(--space-12) var(--space-8);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -80px;
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  background: rgba(244,128,26,0.12);
+  pointer-events: none;
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -100px; left: -50px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  pointer-events: none;
+}
+.header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: rgba(244,128,26,0.18);
+  border: 1px solid rgba(244,128,26,0.35);
+  color: #ffd0a0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-5);
+}
+.header h1 {
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: var(--space-2);
+  max-width: 700px;
+}
+.header-subtitle {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.68);
+  margin-bottom: var(--space-8);
+  max-width: 560px;
+}
+.header-glass-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+.glass-card {
+  background: rgba(255,255,255,0.09);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-6);
+}
+.glass-card .gc-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: var(--space-1);
+}
+.glass-card .gc-label {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.62);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.glass-card .gc-accent { color: #ffc47a; }
+
+/* STICKY NAV */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-surface);
+  border-bottom: 1px solid rgba(26,32,53,0.08);
+  box-shadow: var(--shadow-sm);
+}
+.sticky-nav-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--space-8);
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sticky-nav-inner::-webkit-scrollbar { display: none; }
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-4);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.01em;
+}
+.nav-link:hover { color: var(--color-primary); }
+.nav-link.active { color: var(--color-primary); border-bottom-color: var(--color-accent); }
+.nav-link i { width: 14px; height: 14px; }
+
+/* MAIN LAYOUT */
+.main-content {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-8);
+}
+
+/* KPI GRID */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-5);
+  margin-bottom: var(--space-10);
+}
+.kpi-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(26,32,53,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.kpi-icon-wrap {
+  width: 44px; height: 44px;
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+}
+.kpi-icon-wrap.blue { background: var(--color-primary-light); color: var(--color-primary); }
+.kpi-icon-wrap.orange { background: #fef0e0; color: var(--color-accent); }
+.kpi-icon-wrap.green { background: #e4f4ec; color: var(--color-success); }
+.kpi-icon-wrap.purple { background: #f0ecfc; color: #8b5cf6; }
+.kpi-icon-wrap.teal { background: #e0f4f8; color: #0891b2; }
+.kpi-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1;
+}
+.kpi-label {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.kpi-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.kpi-delta.up { background: #e4f4ec; color: var(--color-success); }
+.kpi-delta.down { background: #fde8e8; color: var(--color-error); }
+.kpi-delta.neutral { background: var(--color-primary-light); color: var(--color-primary); }
+
+/* SECTIONS */
+section { margin-bottom: var(--space-16); scroll-margin-top: 70px; }
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-5);
+  border-bottom: 2px solid var(--color-primary-light);
+}
+.section-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  background: #fef0e0;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  margin-top: 3px;
+}
+.section-title-group h2 {
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+}
+.section-title-group p {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  max-width: 600px;
+}
+
+/* GRIDS */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-6); }
+.chart-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(26,32,53,0.06);
+}
+.chart-card h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.chart-card h3 i { color: var(--color-primary); width: 16px; height: 16px; }
+.chart-container { position: relative; }
+
+/* DATA TABLE */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.855rem;
+}
+.data-table thead th {
+  background: #f0f4fc;
+  color: var(--color-primary);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  border-bottom: 2px solid rgba(30,71,153,0.15);
+}
+.data-table tbody tr {
+  border-bottom: 1px solid rgba(26,32,53,0.06);
+  transition: background 0.15s;
+}
+.data-table tbody tr:hover { background: #f7faff; }
+.data-table tbody td {
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text);
+  vertical-align: middle;
+}
+.data-table tbody td.muted { color: var(--color-text-muted); }
+.data-table tbody tr:last-child { border-bottom: none; }
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 0.75rem;
+  font-family: 'Montserrat', sans-serif;
+}
+.rank-badge.gold { background: #fef3c0; color: #92400e; }
+.rank-badge.silver { background: #f1f5f9; color: #475569; }
+.rank-badge.bronze { background: #fde8d8; color: #9a3412; }
+
+/* INSIGHT CARDS */
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+.insight-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-6);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(26,32,53,0.06);
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+.insight-icon {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.insight-icon.blue { background: var(--color-primary-light); color: var(--color-primary); }
+.insight-icon.orange { background: #fef0e0; color: var(--color-accent); }
+.insight-icon.green { background: #e4f4ec; color: var(--color-success); }
+.insight-icon.red { background: #fde8e8; color: var(--color-error); }
+.insight-icon.purple { background: #f0ecfc; color: #8b5cf6; }
+.insight-icon.teal { background: #e0f4f8; color: #0891b2; }
+.insight-body h4 {
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+  font-family: 'Montserrat', sans-serif;
+}
+.insight-body p {
+  font-size: 0.83rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+/* PROGRESS BARS */
+.progress-item { margin-bottom: var(--space-4); }
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+  font-size: 0.83rem;
+}
+.progress-header .name { font-weight: 600; color: var(--color-text); }
+.progress-header .value { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--color-primary); }
+.progress-bar { height: 8px; background: #edf1f7; border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 99px; transition: width 1s ease; }
+
+/* BARRIER CARDS */
+.barrier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-4);
+}
+.barrier-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(26,32,53,0.06);
+  border-left: 4px solid var(--color-primary);
+}
+.barrier-card.orange-border { border-left-color: var(--color-accent); }
+.barrier-card.green-border { border-left-color: var(--color-success); }
+.barrier-card.red-border { border-left-color: var(--color-error); }
+.barrier-card.purple-border { border-left-color: #8b5cf6; }
+.barrier-card h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-3);
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.barrier-card h4 i { width: 16px; height: 16px; }
+.barrier-card ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.barrier-card ul li {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  line-height: 1.5;
+}
+.barrier-card ul li::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+.barrier-card.orange-border ul li::before { background: var(--color-accent); }
+.barrier-card.green-border ul li::before { background: var(--color-success); }
+.barrier-card.red-border ul li::before { background: var(--color-error); }
+.barrier-card.purple-border ul li::before { background: #8b5cf6; }
+
+/* LOW DEMAND TABLE */
+.low-demand-row td:first-child { font-weight: 600; }
+.low-demand-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: #fde8e8;
+  color: var(--color-error);
+}
+
+/* TREND INDICATOR */
+.trend-up { color: var(--color-success); display:inline-flex; align-items:center; gap:2px; font-weight:700; font-size:0.82rem; }
+.trend-down { color: var(--color-error); display:inline-flex; align-items:center; gap:2px; font-weight:700; font-size:0.82rem; }
+.trend-new { color: #0891b2; display:inline-flex; align-items:center; gap:2px; font-weight:700; font-size:0.82rem; }
+
+/* DIVIDER */
+.section-divider { height: 1px; background: linear-gradient(90deg, var(--color-primary-light), transparent); margin: var(--space-8) 0; }
+
+/* FULL WIDTH TABLE WRAPPER */
+.table-wrapper {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(26,32,53,0.06);
+  overflow: hidden;
+}
+.table-wrapper .table-title {
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid rgba(26,32,53,0.07);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.table-wrapper .table-title i { color: var(--color-primary); width: 16px; height: 16px; }
+.table-scroll { overflow-x: auto; }
+
+/* FORECAST BOX */
+.forecast-box {
+  background: linear-gradient(135deg, #1e4799, #163b82);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-6);
+  align-items: center;
+  box-shadow: var(--shadow-md);
+}
+.forecast-box h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: var(--space-2); }
+.forecast-box p { font-size: 0.88rem; color: rgba(255,255,255,0.7); max-width: 480px; }
+.forecast-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #ffc47a;
+  text-align: right;
+  line-height: 1;
+}
+.forecast-num small { display: block; font-size: 0.8rem; color: rgba(255,255,255,0.6); font-family: 'Inter', sans-serif; font-weight: 400; margin-top: 4px; }
+
+/* FOOTER */
+.dashboard-footer {
+  background: var(--color-text);
+  color: rgba(255,255,255,0.55);
+  text-align: center;
+  padding: var(--space-8);
+  font-size: 0.78rem;
+  margin-top: var(--space-16);
+}
+.dashboard-footer strong { color: rgba(255,255,255,0.85); }
+
+/* COLOR DOTS */
+.color-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .two-col, .three-col { grid-template-columns: 1fr; }
+  .forecast-box { grid-template-columns: 1fr; }
+  .forecast-num { text-align: left; font-size: 2.2rem; }
+  .main-content { padding: var(--space-6) var(--space-4); }
+  .header { padding: var(--space-8) var(--space-4); }
+}
+@media (max-width: 600px) {
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .header-glass-grid { grid-template-columns: 1fr 1fr; }
+  .barrier-grid { grid-template-columns: 1fr; }
+  .insight-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     HEADER
+═══════════════════════════════════════════════ -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-badge">
+      <i data-lucide="bar-chart-2" style="width:12px;height:12px;"></i>
+      Тендерный анализ · ЯНАО · 2025–2026
+    </div>
+    <h1>Ремонт и строительство трубопроводов в нефтегазовой отрасли</h1>
+    <p class="header-subtitle">Анализ закупочной деятельности дочерних предприятий Роснефти, Новатэка, Газпром нефти и Газпрома на территории Ямало-Ненецкого АО</p>
+    <div class="header-glass-grid">
+      <div class="glass-card">
+        <div class="gc-num">122</div>
+        <div class="gc-label">Закупочные процедуры<br>в выборке</div>
+      </div>
+      <div class="glass-card">
+        <div class="gc-num gc-accent">4</div>
+        <div class="gc-label">Холдинга — участника<br>анализа</div>
+      </div>
+      <div class="glass-card">
+        <div class="gc-num">16</div>
+        <div class="gc-label">Активных заказчиков<br>в 2026 г.</div>
+      </div>
+      <div class="glass-card">
+        <div class="gc-num gc-accent">×3.7</div>
+        <div class="gc-label">Прогнозный рост<br>объёма в 2026 г.</div>
+      </div>
+      <div class="glass-card">
+        <div class="gc-num">15 мес.</div>
+        <div class="gc-label">Период анализа<br>янв. 2025 – апр. 2026</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════
+     STICKY NAV
+═══════════════════════════════════════════════ -->
+<nav class="sticky-nav" id="main-nav">
+  <div class="sticky-nav-inner">
+    <a href="#s-leaders" class="nav-link active"><i data-lucide="award"></i>Лидеры</a>
+    <a href="#s-dynamics" class="nav-link"><i data-lucide="trending-up"></i>Динамика</a>
+    <a href="#s-by-customer" class="nav-link"><i data-lucide="users"></i>По заказчикам</a>
+    <a href="#s-goals" class="nav-link"><i data-lucide="target"></i>Цели</a>
+    <a href="#s-top" class="nav-link"><i data-lucide="star"></i>Топ-позиции</a>
+    <a href="#s-volume" class="nav-link"><i data-lucide="database"></i>Объём</a>
+    <a href="#s-low" class="nav-link"><i data-lucide="arrow-down-circle"></i>Низкий спрос</a>
+    <a href="#s-unique" class="nav-link"><i data-lucide="shield"></i>Барьеры входа</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     MAIN CONTENT
+═══════════════════════════════════════════════ -->
+<main class="main-content">
+
+  <!-- KPI STRIP -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-icon-wrap blue"><i data-lucide="package" style="width:20px;height:20px;"></i></div>
+      <div>
+        <div class="kpi-num">122</div>
+        <div class="kpi-label">Всего процедур<br>(янв. 2025 – апр. 2026)</div>
+      </div>
+      <span class="kpi-delta up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i>+6,8% в Q1 2026</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon-wrap orange"><i data-lucide="building-2" style="width:20px;height:20px;"></i></div>
+      <div>
+        <div class="kpi-num">57,4%</div>
+        <div class="kpi-label">Доля Роснефти<br>в общем объёме</div>
+      </div>
+      <span class="kpi-delta neutral"><i data-lucide="minus" style="width:12px;height:12px;"></i>70 процедур</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon-wrap green"><i data-lucide="search" style="width:20px;height:20px;"></i></div>
+      <div>
+        <div class="kpi-num">18,0%</div>
+        <div class="kpi-label">Доля диагностики —<br>локомотив рынка</div>
+      </div>
+      <span class="kpi-delta up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i>22 процедуры</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon-wrap purple"><i data-lucide="activity" style="width:20px;height:20px;"></i></div>
+      <div>
+        <div class="kpi-num">~216</div>
+        <div class="kpi-label">Прогноз процедур<br>на весь 2026 год</div>
+      </div>
+      <span class="kpi-delta up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i>×3,7 к 2025</span>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon-wrap teal"><i data-lucide="alert-circle" style="width:20px;height:20px;"></i></div>
+      <div>
+        <div class="kpi-num">94,3%</div>
+        <div class="kpi-label">Процедур без НМЦК —<br>рынок непрозрачен</div>
+      </div>
+      <span class="kpi-delta down"><i data-lucide="eye-off" style="width:12px;height:12px;"></i>115 из 122</span>
+    </div>
+  </div>
+
+  <!-- ═════════════════════════════════════════
+       SEC 1: ЛИДЕРЫ ЗАКУПОК
+  ═════════════════════════════════════════ -->
+  <section id="s-leaders">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <div class="section-title-group">
+        <h2>Лидеры закупок</h2>
+        <p>Рейтинг холдингов и ТОП-10 заказчиков по количеству закупочных процедур</p>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom: var(--space-6);">
+      <div class="chart-card">
+        <h3><i data-lucide="pie-chart"></i>Доли холдингов в общем объёме, %</h3>
+        <div class="chart-container" style="height:260px;">
+          <canvas id="chartPieHoldings"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3><i data-lucide="bar-chart"></i>Распределение процедур по холдингам</h3>
+        <div class="chart-container" style="height:260px;">
+          <canvas id="chartBarHoldings"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <div class="table-title"><i data-lucide="list-ordered"></i>ТОП-10 заказчиков по количеству процедур</div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Заказчик</th>
+              <th>Холдинг</th>
+              <th>2025 г.</th>
+              <th>2026 Q1</th>
+              <th>Всего</th>
+              <th>Доля</th>
+              <th>Динамика</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="rank-badge gold">1</span></td>
+              <td><strong>АО «Роспан Интернешнл»</strong></td>
+              <td class="muted">Роснефть</td>
+              <td>15</td><td>10</td><td><strong>25</strong></td>
+              <td><strong>20,5%</strong></td>
+              <td><span class="trend-up"><i data-lucide="minus" style="width:12px;height:12px;"></i>Стабильно</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge silver">2</span></td>
+              <td><strong>АО «Тюменнефтегаз»</strong></td>
+              <td class="muted">Роснефть</td>
+              <td>5</td><td>10</td><td><strong>15</strong></td>
+              <td><strong>12,3%</strong></td>
+              <td><span class="trend-up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i>×2 рост</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge bronze">3</span></td>
+              <td><strong>ООО «Севкомнефтегаз»</strong></td>
+              <td class="muted">Роснефть</td>
+              <td>1</td><td>11</td><td><strong>12</strong></td>
+              <td><strong>9,8%</strong></td>
+              <td><span class="trend-up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i>×11 рост!</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge">4</span></td>
+              <td>АО «Арктическая газовая компания»</td>
+              <td class="muted">Новатэк</td>
+              <td>3</td><td>5</td><td><strong>8</strong></td>
+              <td>6,6%</td>
+              <td><span class="trend-up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i>Рост</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge">5</span></td>
+              <td>ООО «Новатэк-Таркосаленефтегаз»</td>
+              <td class="muted">Новатэк</td>
+              <td>3</td><td>5</td><td><strong>8</strong></td>
+              <td>6,6%</td>
+              <td><span class="trend-up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i>Рост</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge">6</span></td>
+              <td>ООО «Яргео»</td>
+              <td class="muted">Новатэк</td>
+              <td>3</td><td>5</td><td><strong>8</strong></td>
+              <td>6,6%</td>
+              <td><span class="trend-up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i>Рост</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge">7</span></td>
+              <td>ОАО «Ямал СПГ»</td>
+              <td class="muted">Новатэк</td>
+              <td>6</td><td>0</td><td><strong>6</strong></td>
+              <td>4,9%</td>
+              <td><span class="trend-down"><i data-lucide="trending-down" style="width:12px;height:12px;"></i>Остановка</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge">8</span></td>
+              <td>ООО «Новатэк-Юрхаровнефтегаз»</td>
+              <td class="muted">Новатэк</td>
+              <td>4</td><td>2</td><td><strong>6</strong></td>
+              <td>4,9%</td>
+              <td><span class="trend-down"><i data-lucide="trending-down" style="width:12px;height:12px;"></i>Снижение</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge">9</span></td>
+              <td>ООО «Кынско-Часельское нефтегаз»</td>
+              <td class="muted">Роснефть</td>
+              <td>2</td><td>3</td><td><strong>5</strong></td>
+              <td>4,1%</td>
+              <td><span class="trend-up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i>Рост</span></td>
+            </tr>
+            <tr>
+              <td><span class="rank-badge">10</span></td>
+              <td>АО «Пургаз»</td>
+              <td class="muted">Газпром</td>
+              <td>2</td><td>3</td><td><strong>5</strong></td>
+              <td>4,1%</td>
+              <td><span class="trend-up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i>Рост</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════════════════
+       SEC 2: ДИНАМИКА ЗАКУПОК (ОБЩАЯ)
+  ═════════════════════════════════════════ -->
+  <section id="s-dynamics">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <div class="section-title-group">
+        <h2>Динамика закупок — общая</h2>
+        <p>Суммарный объём процедур по периодам и прогноз на 2026 год</p>
+      </div>
+    </div>
+
+    <div class="forecast-box" style="margin-bottom:var(--space-6);">
+      <div>
+        <h3>Прогноз на 2026 год: рынок входит в стадию взрывного роста</h3>
+        <p>За неполные 3,5 месяца 2026 года зафиксировано 63 процедуры — больше, чем за весь 2025 год (59 процедур). Экстраполяция квартального темпа даёт ориентир около 216 процедур за год. Даже с учётом сезонности тренд на рост является устойчивым.</p>
+      </div>
+      <div>
+        <div class="forecast-num">×3,7<small>прогноз роста<br>2026 vs 2025</small></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="chart-card">
+        <h3><i data-lucide="trending-up"></i>Процедуры: 2025 vs Q1 2026</h3>
+        <div class="chart-container" style="height:280px;">
+          <canvas id="chartBarYears"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3><i data-lucide="layers"></i>Структура по типу: товары vs. услуги</h3>
+        <div class="chart-container" style="height:280px;">
+          <canvas id="chartTypeShift"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: var(--space-6);">
+      <div class="insight-grid">
+        <div class="insight-card">
+          <div class="insight-icon green"><i data-lucide="trending-up" style="width:18px;height:18px;"></i></div>
+          <div class="insight-body">
+            <h4>Перелом тренда в 2026 г.</h4>
+            <p>Q1 2026 (63 процедуры) превысил весь 2025 год (59). Рост обусловлен активизацией Севкомнефтегаза, Тюменнефтегаза и новыми участниками (Арктик СПГ 2, Нортгаз).</p>
+          </div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-icon orange"><i data-lucide="package" style="width:18px;height:18px;"></i></div>
+          <div class="insight-body">
+            <h4>Сдвиг к товарным поставкам</h4>
+            <p>Доля товаров в 2026 году резко выросла: с 16 процедур за весь 2025 до 32 за один квартал. Классический сигнал подготовки к строительному сезону.</p>
+          </div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-icon blue"><i data-lucide="calendar" style="width:18px;height:18px;"></i></div>
+          <div class="insight-body">
+            <h4>Сезонность закупок</h4>
+            <p>Пик закупочной активности традиционно приходится на I квартал, когда компании формируют запасы ТМЦ перед летним строительным окном в условиях ЯНАО.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════════════════
+       SEC 3: ДИНАМИКА ПО ЗАКАЗЧИКАМ
+  ═════════════════════════════════════════ -->
+  <section id="s-by-customer">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <div class="section-title-group">
+        <h2>Динамика по заказчикам</h2>
+        <p>Изменение активности каждого ключевого заказчика: рост, стагнация, выход или появление на рынке</p>
+      </div>
+    </div>
+
+    <div class="chart-card" style="margin-bottom:var(--space-6);">
+      <h3><i data-lucide="bar-chart-2"></i>ТОП-10 заказчиков: сравнение 2025 vs. Q1 2026</h3>
+      <div class="chart-container" style="height:320px;">
+        <canvas id="chartCustomerDynamic"></canvas>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="table-wrapper">
+        <div class="table-title" style="color:var(--color-success);"><i data-lucide="trending-up"></i>Лидеры роста 2026</div>
+        <table class="data-table">
+          <thead><tr><th>Заказчик</th><th>2025</th><th>Q1 2026</th><th>Рост</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Севкомнефтегаз</strong></td><td>1</td><td>11</td><td><span class="trend-up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i>×11</span></td></tr>
+            <tr><td>Тюменнефтегаз</td><td>5</td><td>10</td><td><span class="trend-up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i>×2</span></td></tr>
+            <tr><td>Арктик СПГ 2</td><td>0</td><td>4</td><td><span class="trend-new"><i data-lucide="plus-circle" style="width:12px;height:12px;"></i>Новый</span></td></tr>
+            <tr><td>Нортгаз</td><td>0</td><td>2</td><td><span class="trend-new"><i data-lucide="plus-circle" style="width:12px;height:12px;"></i>Новый</span></td></tr>
+            <tr><td>Арктическая г. к.</td><td>3</td><td>5</td><td><span class="trend-up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i>+67%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrapper">
+        <div class="table-title" style="color:var(--color-error);"><i data-lucide="trending-down"></i>Снижение / прекращение закупок</div>
+        <table class="data-table">
+          <thead><tr><th>Заказчик</th><th>2025</th><th>Q1 2026</th><th>Статус</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ямал СПГ</strong></td><td>6</td><td>0</td><td><span class="trend-down"><i data-lucide="trending-down" style="width:12px;height:12px;"></i>Пауза</span></td></tr>
+            <tr><td>Сибнефтегаз</td><td>4</td><td>0</td><td><span class="trend-down"><i data-lucide="trending-down" style="width:12px;height:12px;"></i>Пауза</span></td></tr>
+            <tr><td>Газпром нефть (ГПН)</td><td>4</td><td>1</td><td><span class="trend-down"><i data-lucide="trending-down" style="width:12px;height:12px;"></i>Снижение</span></td></tr>
+            <tr><td>Юрхаровнефтегаз</td><td>4</td><td>2</td><td><span class="trend-down"><i data-lucide="trending-down" style="width:12px;height:12px;"></i>−50%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════════════════
+       SEC 4: ЦЕЛИ И ПРЕДПОСЫЛКИ
+  ═════════════════════════════════════════ -->
+  <section id="s-goals">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <div class="section-title-group">
+        <h2>Цели и предпосылки закупок</h2>
+        <p>Ключевые драйверы, определяющие структуру и динамику тендерной деятельности</p>
+      </div>
+    </div>
+
+    <div class="insight-grid" style="margin-bottom:var(--space-6);">
+      <div class="insight-card">
+        <div class="insight-icon blue"><i data-lucide="wrench" style="width:18px;height:18px;"></i></div>
+        <div class="insight-body">
+          <h4>Поддержание действующей инфраструктуры</h4>
+          <p>Диагностика, ремонт, АКЗ — обязательные циклы по нормативам промышленной безопасности. Выявленные дефекты генерируют цепочку последующих ремонтных заказов.</p>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon orange"><i data-lucide="construction" style="width:18px;height:18px;"></i></div>
+        <div class="insight-body">
+          <h4>Строительство новых объектов</h4>
+          <p>Ввод новых кустовых площадок, расширение месторождений: газопроводы-шлейфы на Яро-Яхинском ГМ, обустройство Русского и Южно-Тамбейского месторождений.</p>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon green"><i data-lucide="package" style="width:18px;height:18px;"></i></div>
+        <div class="insight-body">
+          <h4>МТО (материально-техническое обеспечение)</h4>
+          <p>Закупки трубной продукции, СДТ, ЗРА и камер пуска/приёма сопровождают строительные кампании. Взрывной рост поставок в Q1 2026 — классическая предстроительная фаза.</p>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon teal"><i data-lucide="thermometer-snowflake" style="width:18px;height:18px;"></i></div>
+        <div class="insight-body">
+          <h4>Защита от климатических воздействий</h4>
+          <p>АКЗ, теплоизоляция, системы электрообогрева — защита от коррозии и промерзания в условиях вечной мерзлоты и экстремальных температур Крайнего Севера.</p>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon purple"><i data-lucide="file-check" style="width:18px;height:18px;"></i></div>
+        <div class="insight-body">
+          <h4>Нормативные требования Ростехнадзора</h4>
+          <p>Периодическое ВТД промысловых трубопроводов — обязательная процедура. Нарушение сроков диагностики влечёт останов объекта и административную ответственность.</p>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon red"><i data-lucide="zap" style="width:18px;height:18px;"></i></div>
+        <div class="insight-body">
+          <h4>Планы добычи и капитальные программы</h4>
+          <p>Активизация Севкомнефтегаза (×11 в Q1 2026) и появление Арктик СПГ 2 — прямые следствия реализации многомиллиардных капитальных программ холдингов.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h3><i data-lucide="pie-chart"></i>Структура целей закупок по категориям</h3>
+      <div class="chart-container" style="height:280px;">
+        <canvas id="chartGoalsPie"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════════════════
+       SEC 5: ТОП-ПОЗИЦИИ
+  ═════════════════════════════════════════ -->
+  <section id="s-top">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <div class="section-title-group">
+        <h2>Топ-позиции рынка</h2>
+        <p>Самые востребованные категории товаров, работ и услуг по количеству закупочных процедур</p>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:var(--space-6);">
+      <div class="chart-card">
+        <h3><i data-lucide="bar-chart-horizontal"></i>Рейтинг категорий, процедур</h3>
+        <div class="chart-container" style="height:340px;">
+          <canvas id="chartTopPositions"></canvas>
+        </div>
+      </div>
+      <div class="chart-card" style="display:flex;flex-direction:column;gap:var(--space-3);">
+        <h3><i data-lucide="activity"></i>Доля категорий в общем объёме</h3>
+        <div class="progress-item">
+          <div class="progress-header"><span class="name">Диагностика и обследование</span><span class="value">18,0% · 22 пр.</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:18%;background:var(--color-corp1);"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header"><span class="name">Поставка комплектующих (СДТ, ЗРА)</span><span class="value">13,9% · 17 пр.</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:13.9%;background:var(--color-corp2);"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header"><span class="name">Ремонт и обслуживание</span><span class="value">13,1% · 16 пр.</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:13.1%;background:var(--color-corp3);"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header"><span class="name">АКЗ и теплоизоляция</span><span class="value">11,5% · 14 пр.</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:11.5%;background:var(--color-corp4);"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header"><span class="name">Строительство трубопроводов</span><span class="value">9,8% · 12 пр.</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:9.8%;background:var(--color-corp5);"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header"><span class="name">Поставка трубной продукции</span><span class="value">9,0% · 11 пр.</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:9%;background:#e11d48;"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header"><span class="name">Поставка оборудования</span><span class="value">9,0% · 11 пр.</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:9%;background:#d97706;"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header"><span class="name">Специальные работы (врезки)</span><span class="value">4,1% · 5 пр.</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:4.1%;background:#64748b;"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header"><span class="name">Проектные и изыскательские работы</span><span class="value">4,1% · 5 пр.</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:4.1%;background:#84cc16;"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header"><span class="name">Прочие категории</span><span class="value">7,4% · 9 пр.</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:7.4%;background:#94a3b8;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <div class="table-title"><i data-lucide="table"></i>Полная таблица топ-позиций с динамикой</div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th><th>Категория</th><th>Тип</th><th>2025</th><th>Q1 2026</th><th>Всего</th><th>Доля</th><th>Динамика 2026</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="rank-badge gold">1</span></td><td><strong>Диагностика и обследование</strong></td><td class="muted">Услуги</td><td>13</td><td>9</td><td><strong>22</strong></td><td><strong>18,0%</strong></td><td><span class="trend-up">Стабильно высокий</span></td></tr>
+            <tr><td><span class="rank-badge silver">2</span></td><td><strong>Поставка комплектующих (СДТ, ЗРА)</strong></td><td class="muted">Поставка</td><td>5</td><td>12</td><td><strong>17</strong></td><td><strong>13,9%</strong></td><td><span class="trend-up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i>×2,4</span></td></tr>
+            <tr><td><span class="rank-badge bronze">3</span></td><td><strong>Ремонт и обслуживание</strong></td><td class="muted">Услуги</td><td>9</td><td>7</td><td><strong>16</strong></td><td><strong>13,1%</strong></td><td><span class="trend-up">Стабильно</span></td></tr>
+            <tr><td><span class="rank-badge">4</span></td><td>АКЗ и теплоизоляция</td><td class="muted">Услуги</td><td>8</td><td>6</td><td><strong>14</strong></td><td>11,5%</td><td><span class="trend-up">Стабильно</span></td></tr>
+            <tr><td><span class="rank-badge">5</span></td><td>Строительство трубопроводов</td><td class="muted">Работы</td><td>7</td><td>5</td><td><strong>12</strong></td><td>9,8%</td><td><span class="trend-up">Стабильно</span></td></tr>
+            <tr><td><span class="rank-badge">6</span></td><td>Поставка трубной продукции</td><td class="muted">Поставка</td><td>1</td><td>10</td><td><strong>11</strong></td><td>9,0%</td><td><span class="trend-up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i>×10!</span></td></tr>
+            <tr><td><span class="rank-badge">7</span></td><td>Поставка оборудования</td><td class="muted">Поставка</td><td>5</td><td>6</td><td><strong>11</strong></td><td>9,0%</td><td><span class="trend-up">Рост</span></td></tr>
+            <tr><td><span class="rank-badge">8</span></td><td>Специальные работы (врезки)</td><td class="muted">Работы</td><td>3</td><td>2</td><td><strong>5</strong></td><td>4,1%</td><td><span class="trend-up">Стабильно</span></td></tr>
+            <tr><td><span class="rank-badge">9</span></td><td>Проектные и изыскательские работы</td><td class="muted">Услуги</td><td>0</td><td>5</td><td><strong>5</strong></td><td>4,1%</td><td><span class="trend-new"><i data-lucide="plus-circle" style="width:12px;height:12px;"></i>Новое</span></td></tr>
+            <tr><td><span class="rank-badge">10</span></td><td>Электрообогрев трубопроводов</td><td class="muted">Поставка</td><td>3</td><td>1</td><td><strong>4</strong></td><td>3,3%</td><td><span class="trend-down">Снижение</span></td></tr>
+            <tr><td><span class="rank-badge">11</span></td><td>Мониторинг (воздушный, коррозионный)</td><td class="muted">Услуги</td><td>2</td><td>0</td><td><strong>2</strong></td><td>1,6%</td><td><span class="trend-down">Пауза</span></td></tr>
+            <tr><td><span class="rank-badge">12</span></td><td>Прочее (маркировка, ЭМР, утилизация)</td><td class="muted">Прочее</td><td>2</td><td>1</td><td><strong>3</strong></td><td>2,5%</td><td><span class="trend-down">Снижение</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════════════════
+       SEC 6: ОБЪЁМ РЫНКА
+  ═════════════════════════════════════════ -->
+  <section id="s-volume">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <div class="section-title-group">
+        <h2>Объём рынка закупок</h2>
+        <p>Количественные характеристики рынка, структура по типам, стоимостные диапазоны</p>
+      </div>
+    </div>
+
+    <div class="three-col" style="margin-bottom:var(--space-6);">
+      <div class="chart-card">
+        <h3><i data-lucide="database"></i>Процедуры по периодам</h3>
+        <div class="chart-container" style="height:240px;">
+          <canvas id="chartVolumeBar"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3><i data-lucide="pie-chart"></i>Структура: услуги vs. товары</h3>
+        <div class="chart-container" style="height:240px;">
+          <canvas id="chartServiceGoods"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <h3><i data-lucide="users"></i>Активные заказчики</h3>
+        <div class="chart-container" style="height:240px;">
+          <canvas id="chartActiveCustomers"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrapper" style="margin-bottom:var(--space-6);">
+      <div class="table-title"><i data-lucide="bar-chart-2"></i>Сводные показатели объёма рынка</div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Показатель</th><th>2025 (12 мес.)</th><th>2026 Q1 (3,5 мес.)</th><th>Всего</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Закупочных процедур</strong></td><td>59</td><td>63</td><td><strong>122</strong></td></tr>
+          <tr><td>Активных заказчиков</td><td>15</td><td>16</td><td>—</td></tr>
+          <tr><td>Активных холдингов</td><td>4</td><td>4</td><td>—</td></tr>
+          <tr><td>Процедур на заказчика (среднее)</td><td>3,9</td><td>3,9</td><td>—</td></tr>
+          <tr><td>Процедур с указанной НМЦК</td><td>3</td><td>4</td><td>7</td></tr>
+          <tr><td>Доля услуг и работ</td><td>64,4%</td><td>42,9%</td><td>53,3%</td></tr>
+          <tr><td>Доля товарных поставок</td><td>27,1%</td><td>50,8%</td><td>39,3%</td></tr>
+          <tr><td>Стоимостной диапазон (НМЦК)</td><td colspan="3" class="muted">4,8 млн — 239,6 млн руб. (единичные данные)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight-grid">
+      <div class="insight-card">
+        <div class="insight-icon red"><i data-lucide="eye-off" style="width:18px;height:18px;"></i></div>
+        <div class="insight-body">
+          <h4>Стоимостная непрозрачность — ключевое ограничение</h4>
+          <p>94,3% процедур не содержат НМЦК. Это существенно затрудняет денежную оценку рынка. Из 7 процедур с ценой зафиксирован диапазон 4,8–239,6 млн руб.</p>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon orange"><i data-lucide="trending-up" style="width:18px;height:18px;"></i></div>
+        <div class="insight-body">
+          <h4>Качественный рост числа процедур</h4>
+          <p>Рост идёт не только в объёме, но и вширь: появились новые заказчики, новые категории (ПИР), новые форматы закупок. Рынок расширяется структурно.</p>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon blue"><i data-lucide="layers" style="width:18px;height:18px;"></i></div>
+        <div class="insight-body">
+          <h4>Смена структуры — предвестник стройсезона</h4>
+          <p>Переключение с услуг на товарные поставки в Q1 2026 — стандартный паттерн нефтегазовой отрасли ЯНАО: МТО формируется до начала строительного окна (апрель–октябрь).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════════════════
+       SEC 7: НИЗКИЙ СПРОС
+  ═════════════════════════════════════════ -->
+  <section id="s-low">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <div class="section-title-group">
+        <h2>Позиции с низким спросом</h2>
+        <p>Нишевые и специфические категории с единичными процедурами — барьеры или скрытые возможности</p>
+      </div>
+    </div>
+
+    <div class="table-wrapper" style="margin-bottom:var(--space-6);">
+      <div class="table-title"><i data-lucide="arrow-down-circle"></i>Категории с низкой частотой закупок</div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Категория</th><th>Кол-во</th><th>Причина низкого спроса</th><th>Статус</th></tr>
+        </thead>
+        <tbody>
+          <tr class="low-demand-row">
+            <td>Мониторинг БПЛА / коррозионный мониторинг</td>
+            <td>2</td>
+            <td class="muted">Узкая специализация; требуется сертификат эксплуатанта БПЛА и согласование полётов в НГД-зонах</td>
+            <td><span class="low-demand-tag">Ниша</span></td>
+          </tr>
+          <tr class="low-demand-row">
+            <td>Маркировка труб и деталей</td>
+            <td>1</td>
+            <td class="muted">Как правило, включается в состав более крупных контрактов на поставку трубной продукции</td>
+            <td><span class="low-demand-tag">Сопутствующая</span></td>
+          </tr>
+          <tr class="low-demand-row">
+            <td>ЭМР на трубопроводах (электромонтаж)</td>
+            <td>1</td>
+            <td class="muted">Разовая потребность, привязанная к конкретному объекту (строительство трубопровода СПБТ)</td>
+            <td><span class="low-demand-tag">Разовая</span></td>
+          </tr>
+          <tr class="low-demand-row">
+            <td>Утилизация отходов при ННБ</td>
+            <td>1</td>
+            <td class="muted">Сопутствующая услуга при строительстве методом наклонно-направленного бурения — не выделяется отдельно</td>
+            <td><span class="low-demand-tag">Сопутствующая</span></td>
+          </tr>
+          <tr class="low-demand-row">
+            <td>ОПИ сборно-разборного трубопровода</td>
+            <td>1</td>
+            <td class="muted">Опытно-промышленные испытания инновационной технологии (Тюменнефтегаз) — единичная процедура</td>
+            <td><span class="low-demand-tag">Инновация</span></td>
+          </tr>
+          <tr class="low-demand-row">
+            <td>Плавающее заборное устройство (ПЗУ)</td>
+            <td>1</td>
+            <td class="muted">Узкоспециализированное оборудование для конкретной технологической задачи</td>
+            <td><span class="low-demand-tag">Ниша</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight-grid">
+      <div class="insight-card">
+        <div class="insight-icon purple"><i data-lucide="lightbulb" style="width:18px;height:18px;"></i></div>
+        <div class="insight-body">
+          <h4>Сигнал: мониторинг БПЛА — будущее</h4>
+          <p>Несмотря на 2 процедуры, беспилотный мониторинг — один из самых перспективных сегментов. По мере развития нормативной базы он будет выделяться из общих диагностических контрактов.</p>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon orange"><i data-lucide="merge" style="width:18px;height:18px;"></i></div>
+        <div class="insight-body">
+          <h4>«Скрытый» спрос в комплексных контрактах</h4>
+          <p>Ряд нишевых позиций (маркировка, ЭМР, утилизация) не выходит на рынок самостоятельно — их включают в комплексные договоры подряда, что искажает картину реального спроса.</p>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon green"><i data-lucide="flask-conical" style="width:18px;height:18px;"></i></div>
+        <div class="insight-body">
+          <h4>ОПИ как маркер будущих серийных закупок</h4>
+          <p>Процедура ОПИ сборно-разборного трубопровода (Тюменнефтегаз) — потенциальный предвестник серийных закупок нового типа оборудования при успешном испытании.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════════════════════════════
+       SEC 8: БАРЬЕРЫ ВХОДА И УНИКАЛЬНОСТЬ
+  ═════════════════════════════════════════ -->
+  <section id="s-unique">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <div class="section-title-group">
+        <h2>Барьеры входа и уникальность рынка</h2>
+        <p>Лицензионные требования, специфика услуг, логистические ограничения и конкурентная структура</p>
+      </div>
+    </div>
+
+    <div class="barrier-grid" style="margin-bottom:var(--space-6);">
+      <div class="barrier-card">
+        <h4><i data-lucide="file-text"></i>Лицензии и допуски СРО</h4>
+        <ul>
+          <li>ВТД — лицензия Ростехнадзора на ЭПБ, аттестация лабораторий НК</li>
+          <li>Безогневые врезки — допуск СРО, спецбригады, оборудование под давлением</li>
+          <li>Строительство — допуск СРО на строительство ОПО</li>
+          <li>ЭПБ — аккредитация и реестр Ростехнадзора</li>
+        </ul>
+      </div>
+      <div class="barrier-card orange-border">
+        <h4><i data-lucide="settings"></i>Специфика продукции</h4>
+        <ul>
+          <li>Трубы по стандарту ASME (Арктик СПГ 2) — ограниченный круг производителей</li>
+          <li>Камеры пуска/приёма — штучное производство под DN 800, PN 6,3 МПа</li>
+          <li>Системы электрообогрева — проектирование под каждый объект индивидуально</li>
+          <li>Сборно-разборные трубопроводы — инновационная продукция для слабых грунтов</li>
+        </ul>
+      </div>
+      <div class="barrier-card green-border">
+        <h4><i data-lucide="map-pin"></i>Логистика и климат</h4>
+        <ul>
+          <li>Вечная мерзлота — особые технологии строительства и ограниченный сезон</li>
+          <li>Зимник — единственный путь доставки тяжёлой техники и материалов</li>
+          <li>Понтонная техника (Харампурнефтегаз) — спецсредства для заболоченных участков</li>
+          <li>Подводные переходы (Яргео) — водолазные работы, специализированный флот</li>
+        </ul>
+      </div>
+      <div class="barrier-card red-border">
+        <h4><i data-lucide="drone"></i>Спецтехнологии и допуски</h4>
+        <ul>
+          <li>БПЛА — сертификат эксплуатанта, согласование полётов в зонах НГД</li>
+          <li>ННБ (наклонно-направленное бурение) — лицензия, спецоборудование, опыт в болотистых грунтах</li>
+          <li>Работы на действующих трубопроводах — допуски к опасным производственным объектам</li>
+        </ul>
+      </div>
+      <div class="barrier-card purple-border">
+        <h4><i data-lucide="shield-check"></i>Квалификационные требования</h4>
+        <ul>
+          <li>Опыт работы в условиях Крайнего Севера — ключевое конкурентное преимущество</li>
+          <li>Квалифицированные дефектоскописты с аттестацией по видам НК</li>
+          <li>Специализированный дефектоскопический снаряд (МУТ, СТД, ультразвук)</li>
+          <li>Система управления качеством и опыт работы с заказчиками класса Роснефть/Новатэк</li>
+        </ul>
+      </div>
+      <div class="barrier-card" style="border-left-color:#0891b2;">
+        <h4><i data-lucide="globe"></i>Концентрация заказчиков</h4>
+        <ul>
+          <li>91,8% рынка — Роснефть + Новатэк; высокая зависимость от 2 холдингов</li>
+          <li>Аккредитация поставщика занимает 3–12 месяцев у крупных заказчиков</li>
+          <li>Приоритет партнёрам с историей выполнения работ на объектах заказчика</li>
+          <li>Рамочные договоры — большая часть объёма проходит через долгосрочные соглашения</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="chart-card" style="margin-bottom:var(--space-6);">
+      <h3><i data-lucide="radar"></i>Радар барьеров входа по сегментам</h3>
+      <div class="chart-container" style="height:300px;">
+        <canvas id="chartRadar"></canvas>
+      </div>
+    </div>
+
+    <div class="insight-grid">
+      <div class="insight-card">
+        <div class="insight-icon blue"><i data-lucide="lock" style="width:18px;height:18px;"></i></div>
+        <div class="insight-body">
+          <h4>Рынок защищён для новых игроков</h4>
+          <p>Совокупность лицензий, аккредитации, специализированного оборудования и арктического опыта создаёт высокие барьеры. Новый игрок без 2-3 летней работы в регионе практически не имеет шансов.</p>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon green"><i data-lucide="repeat" style="width:18px;height:18px;"></i></div>
+        <div class="insight-body">
+          <h4>Цикличность как конкурентное преимущество</h4>
+          <p>Диагностика → ремонт → повторная диагностика. Подрядчик, закрепившийся на диагностике, получает преимущество при последующих ремонтных тендерах — он уже знает состояние трубопровода.</p>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-icon orange"><i data-lucide="star" style="width:18px;height:18px;"></i></div>
+        <div class="insight-body">
+          <h4>Стратегический вход через нишевые позиции</h4>
+          <p>Для новых участников оптимальна стратегия входа через низкоконкурентные ниши (мониторинг БПЛА, ОПИ, спецмонтаж), позволяющие получить историю работ с заказчиком.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="dashboard-footer">
+  <strong>Тендерный анализ — Ремонт и строительство трубопроводов · ЯНАО · 2025–2026</strong><br>
+  Источник данных: закупочная документация ПАО «НК «Роснефть», ПАО «НОВАТЭК», ПАО «Газпром нефть», ПАО «Газпром» (дочерние предприятия, 122 процедуры). Период: январь 2025 — апрель 2026.
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════ -->
+<script>
+// ─── CHART DEFAULTS ───────────────────────────────────
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.color = '#5a6480';
+Chart.defaults.plugins.legend.labels.boxWidth = 12;
+Chart.defaults.plugins.legend.labels.padding = 16;
+
+const CORP = ['#1e4799','#f4801a','#2a8a52','#8b5cf6','#0891b2','#e11d48','#d97706','#84cc16','#64748b','#94a3b8'];
+const CORP_A = CORP.map(c => c + '22');
+
+// ─── PIE: Holdings share ──────────────────────────────
+new Chart(document.getElementById('chartPieHoldings'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Роснефть (57,4%)', 'Новатэк (34,4%)', 'Газпром нефть (4,1%)', 'Газпром (4,1%)'],
+    datasets: [{
+      data: [57.4, 34.4, 4.1, 4.1],
+      backgroundColor: [CORP[0], CORP[1], CORP[2], CORP[3]],
+      borderWidth: 3,
+      borderColor: '#fff',
+      hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '65%',
+    plugins: {
+      legend: { position: 'bottom', labels: { font: { size: 12 } } },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw}%` } }
+    }
+  }
+});
+
+// ─── BAR: Holdings count ──────────────────────────────
+new Chart(document.getElementById('chartBarHoldings'), {
+  type: 'bar',
+  data: {
+    labels: ['Роснефть', 'Новатэк', 'Газпром нефть', 'Газпром'],
+    datasets: [
+      { label: '2025', data: [33, 20, 4, 2], backgroundColor: CORP[0] + 'cc', borderRadius: 6 },
+      { label: 'Q1 2026', data: [37, 22, 1, 3], backgroundColor: CORP[1] + 'cc', borderRadius: 6 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom' } },
+    scales: {
+      x: { grid: { display: false } },
+      y: { grid: { color: '#edf1f7' }, ticks: { stepSize: 5 } }
+    }
+  }
+});
+
+// ─── BAR: Years ────────────────────────────────────────
+new Chart(document.getElementById('chartBarYears'), {
+  type: 'bar',
+  data: {
+    labels: ['2025 (12 мес.)', 'Q1 2026 (3,5 мес.)', 'Прогноз 2026'],
+    datasets: [{
+      label: 'Кол-во процедур',
+      data: [59, 63, 216],
+      backgroundColor: [CORP[0] + 'cc', CORP[1] + 'cc', CORP[2] + '66'],
+      borderColor: [CORP[0], CORP[1], CORP[2]],
+      borderWidth: 2,
+      borderRadius: 8
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false } },
+      y: { grid: { color: '#edf1f7' } }
+    }
+  }
+});
+
+// ─── BAR: Type shift ──────────────────────────────────
+new Chart(document.getElementById('chartTypeShift'), {
+  type: 'bar',
+  data: {
+    labels: ['2025', 'Q1 2026'],
+    datasets: [
+      { label: 'Услуги / работы', data: [38, 27], backgroundColor: CORP[0] + 'cc', borderRadius: 6 },
+      { label: 'Товары / поставки', data: [16, 32], backgroundColor: CORP[1] + 'cc', borderRadius: 6 },
+      { label: 'Смешанные', data: [5, 4], backgroundColor: CORP[2] + 'cc', borderRadius: 6 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom' } },
+    scales: {
+      x: { grid: { display: false }, stacked: false },
+      y: { grid: { color: '#edf1f7' } }
+    }
+  }
+});
+
+// ─── BAR: Customer dynamic ────────────────────────────
+new Chart(document.getElementById('chartCustomerDynamic'), {
+  type: 'bar',
+  data: {
+    labels: ['Роспан', 'Тюменнефтегаз', 'Севкомнефтегаз', 'АрктГазКо', 'Новатэк-ТНГ', 'Яргео', 'Ямал СПГ', 'Юрхаров', 'Кынско-Ч.', 'Пургаз'],
+    datasets: [
+      { label: '2025', data: [15, 5, 1, 3, 3, 3, 6, 4, 2, 2], backgroundColor: CORP[0] + 'bb', borderRadius: 5 },
+      { label: 'Q1 2026', data: [10, 10, 11, 5, 5, 5, 0, 2, 3, 3], backgroundColor: CORP[1] + 'bb', borderRadius: 5 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom' } },
+    scales: {
+      x: { grid: { display: false } },
+      y: { grid: { color: '#edf1f7' } }
+    }
+  }
+});
+
+// ─── PIE: Goals ───────────────────────────────────────
+new Chart(document.getElementById('chartGoalsPie'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Диагностика / мониторинг', 'Ремонт и АКЗ', 'Строительство / ПИР', 'МТО (поставки)', 'Спецработы'],
+    datasets: [{
+      data: [18, 28, 14, 22, 18],
+      backgroundColor: [CORP[0], CORP[1], CORP[2], CORP[3], CORP[4]],
+      borderWidth: 3, borderColor: '#fff', hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '60%',
+    plugins: { legend: { position: 'bottom' } }
+  }
+});
+
+// ─── BAR H: Top positions ────────────────────────────
+new Chart(document.getElementById('chartTopPositions'), {
+  type: 'bar',
+  data: {
+    labels: ['Диагностика', 'СДТ / ЗРА', 'Ремонт', 'АКЗ / теплоизол.', 'Стр-во тр/пр', 'Трубная прод.', 'Оборудование', 'Врезки', 'ПИР', 'Электрообогрев'],
+    datasets: [{
+      label: 'Процедур',
+      data: [22, 17, 16, 14, 12, 11, 11, 5, 5, 4],
+      backgroundColor: [CORP[0], CORP[1], CORP[2], CORP[3], CORP[4], '#e11d48', '#d97706', '#64748b', '#84cc16', '#94a3b8'].map(c => c + 'dd'),
+      borderRadius: 5
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: '#edf1f7' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+// ─── BAR: Volume ──────────────────────────────────────
+new Chart(document.getElementById('chartVolumeBar'), {
+  type: 'bar',
+  data: {
+    labels: ['2025', 'Q1 2026', 'Прогноз 2026'],
+    datasets: [{
+      label: 'Процедур',
+      data: [59, 63, 216],
+      backgroundColor: [CORP[0] + 'bb', CORP[1] + 'bb', CORP[2] + '44'],
+      borderColor: [CORP[0], CORP[1], CORP[2]],
+      borderWidth: 2,
+      borderRadius: 7
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false } },
+      y: { grid: { color: '#edf1f7' } }
+    }
+  }
+});
+
+// ─── DONUT: Services vs Goods ─────────────────────────
+new Chart(document.getElementById('chartServiceGoods'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Услуги / работы (53,3%)', 'Товары / поставки (39,3%)', 'Прочее (7,4%)'],
+    datasets: [{
+      data: [53.3, 39.3, 7.4],
+      backgroundColor: [CORP[0], CORP[1], CORP[2]],
+      borderWidth: 3, borderColor: '#fff'
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, cutout: '60%',
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } }
+  }
+});
+
+// ─── BAR: Active customers ────────────────────────────
+new Chart(document.getElementById('chartActiveCustomers'), {
+  type: 'bar',
+  data: {
+    labels: ['2025', 'Q1 2026'],
+    datasets: [{
+      label: 'Активных заказчиков',
+      data: [15, 16],
+      backgroundColor: [CORP[3] + 'cc', CORP[4] + 'cc'],
+      borderRadius: 8
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false } },
+      y: { grid: { color: '#edf1f7' }, min: 0, max: 20, ticks: { stepSize: 5 } }
+    }
+  }
+});
+
+// ─── RADAR: Entry barriers ────────────────────────────
+new Chart(document.getElementById('chartRadar'), {
+  type: 'radar',
+  data: {
+    labels: ['Лицензии / СРО', 'Спецоборудование', 'Арктич. опыт', 'Логистика', 'Аккредитация у заказчика', 'Квалиф. персонал', 'Капитальные затраты'],
+    datasets: [
+      {
+        label: 'Диагностика ВТД',
+        data: [90, 95, 70, 65, 85, 90, 80],
+        borderColor: CORP[0], backgroundColor: CORP[0] + '22', pointBackgroundColor: CORP[0], borderWidth: 2
+      },
+      {
+        label: 'Строительство тр/пр',
+        data: [80, 70, 85, 90, 75, 80, 85],
+        borderColor: CORP[1], backgroundColor: CORP[1] + '22', pointBackgroundColor: CORP[1], borderWidth: 2
+      },
+      {
+        label: 'АКЗ / теплоизоляция',
+        data: [50, 55, 65, 70, 60, 65, 45],
+        borderColor: CORP[2], backgroundColor: CORP[2] + '22', pointBackgroundColor: CORP[2], borderWidth: 2
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom' } },
+    scales: {
+      r: {
+        min: 0, max: 100,
+        ticks: { stepSize: 25, font: { size: 10 } },
+        grid: { color: '#e2e8f0' },
+        pointLabels: { font: { size: 11, family: "'Montserrat', sans-serif" }, color: '#1a2035' }
+      }
+    }
+  }
+});
+
+// ─── STICKY NAV HIGHLIGHT ────────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 90) current = s.id;
+  });
+  navLinks.forEach(l => {
+    l.classList.remove('active');
+    if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+  });
+}, { passive: true });
+
+// ─── LUCIDE INIT ──────────────────────────────────────
+lucide.createIcons();
+</script>
+</body>
+</html>
